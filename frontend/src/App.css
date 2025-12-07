@@ -1,0 +1,191 @@
+body {
+  margin: 0; 
+  padding: 0; 
+  background-color: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+#root {
+  display: block;
+  text-align: center;
+  width: 100%;
+}
+
+.container { 
+  max-width: 800px; 
+  margin: 0 auto; 
+  padding: 20px; 
+  font-family: sans-serif; 
+  display: inline-block; /* Enables Flexbox layout for the parent */
+  justify-content: center; /* Horizontally centers content */
+  align-items: center; /* Vertically centers content */
+}
+.form-card { 
+  background: #f4f4f4; 
+  padding: 20px; 
+  border-radius: 8px; 
+  margin-bottom: 20px; 
+}
+input, textarea { 
+  width: 100%; 
+  padding: 10px; 
+  margin-bottom: 10px; 
+  box-sizing: border-box; 
+}
+button { 
+  background: purple; 
+  color: white; 
+  border: none; 
+  padding: 10px 20px; 
+  cursor: pointer; 
+}
+.notes-grid { 
+  display: grid; 
+  gap: 15px; 
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
+}
+.note-card { 
+  border: 1px solid #ddd; 
+  padding: 15px; 
+  border-radius: 8px; 
+  background: white; 
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+  color: #000;
+}
+.date-badge { 
+  display: block; 
+  margin-top: 10px; 
+  color: #666; 
+  font-size: 0.8rem; 
+  border-top: 1px solid #eee; 
+  padding-top: 5px;
+}
+
+/* Grid layout */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+/* Note card container */
+.note-card {
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.2s ease;
+}
+
+.note-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Header layout */
+.note-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.note-content {
+  margin-top: 12px;
+  text-align: left;
+}
+/* Text area */
+.note-content h3 {
+  margin: 0 0 6px 0;
+  font-size: 18px;
+}
+
+.note-content p {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  color: #444;
+}
+
+.date-badge {
+  font-size: 12px;
+  color: #777;
+}
+
+/* Action buttons container */
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Icon buttons */
+.icon-btn {
+  background: none;
+  border: none;
+  padding: 6px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.icon-btn:hover {
+  background: #e5e5e5;
+}
+
+/* Delete button specific */
+.delete-btn svg {
+  color: #d04444;
+}
+
+.delete-btn:hover {
+  background: #f8d5d5;
+}
+
+/* Edit button specific */
+.edit-btn svg {
+  color: purple;
+} 
+
+/* Overlay container */
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(0, 0, 0, 0.75);
+}
+
+/* Spinner styling */
+.spinner {
+  width: 8rem;   /* Tailwind w-32 → 128px */
+  height: 8rem;  /* Tailwind h-32 → 128px */
+  color: #e5e7eb; /* gray-200 */
+  fill: #9333ea;  /* purple-600 */
+  animation: spin 1s linear infinite;
+}
+
+/* Dark mode fallback if you use it */
+@media (prefers-color-scheme: dark) {
+  .spinner {
+    color: #4b5563; /* gray-600 */
+  }
+}
+
+/* Spin animation */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Accessible hidden text */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
